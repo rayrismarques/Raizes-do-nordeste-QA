@@ -11,6 +11,6 @@ Os testes foram construídos simulando o servidor com **Mockoon** e validados co
 3. **Teste de Carga (Performance):** Valida a estabilidade do sistema com 500 usuários simultâneos realizando checkout (SLA: P90 ≤ 2s e 0% de erros).
 
 ##  Como executar os testes?
-Consulte o arquivo [Como Executar](docs/como-executar.md) para instruções passo a passo de como configurar as ferramentas e rodar os testes.
+Consulte o arquivo Como Executar para instruções passo a passo de como configurar as ferramentas e rodar os testes.
 
 > Written with [StackEdit](https://stackedit.io/).

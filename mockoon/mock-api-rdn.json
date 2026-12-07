@@ -1,0 +1,191 @@
+{
+  "uuid": "1e1d5fc7-1fde-4534-8cac-3a877cdc9d80",
+  "lastMigration": 33,
+  "name": "Mock pedidos disponibilidade",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3000,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "74dc010c-8062-4699-904e-ccb8f2541cfe",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "checkout",
+      "responses": [
+        {
+          "uuid": "23e79854-57c6-4835-8cd1-bbf466010129",
+          "body": "{ \"code\": \"ITEM_UNAVAILABLE\", \"items\": [\"pamonha-002\"] }",
+          "latency": 0,
+          "statusCode": 409,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "$.items",
+              "value": "pamonha-002",
+              "invert": false,
+              "operator": "regex"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "1a35ac41-2df8-4a11-9f3c-fc72ea445539",
+          "body": "{ \"orderId\": \"pedido-{{faker 'string.uuid'}}\" }",
+          "latency": 0,
+          "statusCode": 201,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "68ca901a-2489-4e94-89ad-2fa4b6957b3d",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "pedidos/agendamento",
+      "responses": [
+        {
+          "uuid": "b1d2d175-e1f9-444e-b814-f882f0271e7f",
+          "body": "{ \"code\": \"PAST_DATE\" }",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "$.scheduledAt",
+              "value": "2020-01-01T12:00:00Z",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "51f77ad5-f21a-46cc-9416-587236d44ff1",
+          "body": "{ \"status\": \"scheduled\" }",
+          "latency": 0,
+          "statusCode": 201,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "74dc010c-8062-4699-904e-ccb8f2541cfe"
+    },
+    {
+      "type": "route",
+      "uuid": "68ca901a-2489-4e94-89ad-2fa4b6957b3d"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [
+    {
+      "uuid": "b2708b9d-1000-47ec-a52a-6d3a3b695c25",
+      "id": "716q",
+      "name": "menu",
+      "documentation": "",
+      "value": "[{\n  \"carne-de-sol-001\": { \"nome\": \"Carne de sol\", \"available\": true },\n  \"pamonha-002\": { \"nome\": \"Pamonha\", \"available\": false },\n  \"suco-caja-003\": { \"nome\": \"Suco de cajá\", \"available\": true }\n  \"bolo-de-rolo-004\": { \"nome\": \"Bolo de rolo\", \"available\": true }\n  \"bolo-de-milho-005\": { \"nome\": \"Bolo de milho\", \"available\": true }\n}\n]"
+    }
+  ],
+  "callbacks": []
+}

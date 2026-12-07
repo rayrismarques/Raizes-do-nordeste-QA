@@ -1,0 +1,9 @@
+# JMeter Logs e Resultados
+*.jtl
+*.log
+report/
+jmeter-results/
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
